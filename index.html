@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محسن الصوت الاحترافي - Voice Master</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --danger: #f72585;
+            --dark: #2b2d42;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        /* تأكيد إعدادات الـ RTL */
+        html[dir="rtl"] {
+            direction: rtl;
+        }
+
+        html[dir="rtl"] body {
+            direction: rtl;
+            text-align: right;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+            direction: rtl;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            direction: rtl;
+        }
+
+        .card-header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            direction: rtl;
+        }
+
+        .card-body {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            direction: rtl;
+        }
+
+        @media (max-width: 768px) {
+            .card-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .control-panel {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e9ecef;
+            direction: rtl;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-size: 1.3rem;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .control-group {
+            margin-bottom: 25px;
+            direction: rtl;
+        }
+
+        .control-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-weight: 600;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .control-value {
+            background: var(--primary);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            direction: rtl;
+        }
+
+        .slider-container {
+            position: relative;
+            direction: ltr;
+            /* السلايدر يبقى من اليسار لليمين */
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            background: #dee2e6;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+            direction: rtl;
+        }
+
+        .preset-btn {
+            padding: 10px;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            direction: rtl;
+            text-align: center;
+        }
+
+        .preset-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .preset-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+            direction: rtl;
+        }
+
+        .btn {
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            direction: rtl;
+            text-align: center;
+        }
+
+        .btn-text {
+            display: inline-block;
+            direction: rtl;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn:disabled {
+            background: var(--gray);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .visualization {
+            background: var(--dark);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            direction: rtl;
+        }
+
+        .waveform {
+            width: 100%;
+            height: 150px;
+            background: #1a1a2e;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #visualizer {
+            width: 100%;
+            height: 100%;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 20px 0;
+            direction: ltr;
+            /* مشغل الصوت يبقى من اليسار لليمين */
+        }
+
+        .status-indicator {
+            text-align: center;
+            padding: 15px;
+            background: #1a1a2e;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 600;
+            direction: rtl;
+        }
+
+        .status-recording {
+            background: var(--danger);
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        .status-ready {
+            background: var(--success);
+            color: white;
+        }
+
+        .status-idle {
+            background: var(--gray);
+            color: white;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        .quality-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+            direction: rtl;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            direction: rtl;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .metric-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: white;
+            opacity: 0.8;
+            direction: rtl;
+        }
+
+        /* حل مشكلة الاتجاه في جميع العناصر */
+        .control-label,
+        .panel-title,
+        .status-indicator,
+        .metric-label,
+        .header,
+        .footer,
+        .preset-btn {
+            direction: rtl;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-microphone-alt"></i> محسن الصوت الاحترافي</h1>
+            <p>حسن جودة صوتك باستخدام التقنيات المتقدمة للذكاء الاصطناعي</p>
+        </div>
+
+        <div class="main-card">
+            <div class="card-header">
+                <h2><i class="fas fa-sliders-h"></i> لوحة التحكم المتقدمة</h2>
+            </div>
+
+            <div class="card-body">
+                <!-- لوحة التحكم -->
+                <div class="control-panel">
+                    <div class="panel-title">
+                        <i class="fas fa-tools"></i>
+                        <span>إعدادات الصوت المتقدمة</span>
+                    </div>
+
+                    <!-- تقليل الضوضاء -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>تقليل الضوضاء</span>
+                            <span class="control-value" id="noiseValue">70%</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="noiseReduction" min="0" max="100" value="70" class="slider">
+                        </div>
+                    </div>
+
+                    <!-- نغمة الصوت -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>نغمة الصوت</span>
+                            <span class="control-value" id="toneValue">محايد</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="toneControl" min="-10" max="10" value="0" class="slider">
+                        </div>
+                    </div>
+
+                    <!-- وضوح الصوت -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>وضوح الصوت</span>
+                            <span class="control-value" id="clarityValue">50%</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="clarity" min="0" max="100" value="50" class="slider">
+                        </div>
+                    </div>
+
+                    <!-- نمط الصوت -->
+                    <div class="control-group">
+                        <div class="control-label">
+                            <span>نمط الصوت</span>
+                        </div>
+                        <div class="preset-buttons">
+                            <button class="preset-btn active" data-preset="voice">🎙️ محادثة</button>
+                            <button class="preset-btn" data-preset="music">🎵 موسيقى</button>
+                            <button class="preset-btn" data-preset="broadcast">📻 بث</button>
+                            <button class="preset-btn" data-preset="custom">⚙️ مخصص</button>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التحكم -->
+                    <div class="action-buttons">
+                        <button id="startBtn" class="btn btn-primary">
+                            <i class="fas fa-record-vinyl"></i>
+                            <span class="btn-text">بدء التسجيل</span>
+                        </button>
+                        <button id="stopBtn" class="btn btn-danger" disabled>
+                            <i class="fas fa-stop"></i>
+                            <span class="btn-text">إيقاف التسجيل</span>
+                        </button>
+                        <button id="playBtn" class="btn btn-success" disabled>
+                            <i class="fas fa-play"></i>
+                            <span class="btn-text">تشغيل الصوت</span>
+                        </button>
+                        <button id="downloadBtn" class="btn btn-primary" disabled>
+                            <i class="fas fa-download"></i>
+                            <span class="btn-text">تحميل المقطع</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- التصور البصري -->
+                <div class="visualization">
+                    <div class="panel-title">
+                        <i class="fas fa-wave-square"></i>
+                        <span>التصور البصري للصوت</span>
+                    </div>
+
+                    <div class="waveform">
+                        <canvas id="visualizer"></canvas>
+                    </div>
+
+                    <div class="status-indicator status-idle" id="status">
+                        <i class="fas fa-info-circle"></i> جاهز للبدء
+                    </div>
+
+                    <audio id="audioPlayer" controls class="audio-player"></audio>
+
+                    <div class="quality-metrics">
+                        <div class="metric-card">
+                            <div class="metric-label">جودة الصوت</div>
+                            <div class="metric-value" id="qualityMetric">--</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">مستوى الضوضاء</div>
+                            <div class="metric-value" id="noiseMetric">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>تم التطوير باستخدام Web Audio API • يعمل على جميع الأجهزة والهواتف</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
